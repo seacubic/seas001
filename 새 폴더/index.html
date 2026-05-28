@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기상정보 알림문</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        .alert {
+            margin-bottom: 20px;
+            padding: 20px;
+            border-left: 5px solid #ff6b6b;
+            background: #ffe0e0;
+            border-radius: 8px;
+        }
+        .alert.warning {
+            border-left-color: #ffa500;
+            background: #ffe8cc;
+        }
+        .alert.info {
+            border-left-color: #667eea;
+            background: #e8ebff;
+        }
+        .alert h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        .alert p {
+            color: #555;
+            line-height: 1.6;
+        }
+        .time {
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⛈️ 기상정보 알림문</h1>
+            <p>현재 발령된 기상 특보 및 주의보</p>
+        </div>
+
+        <div class="alert">
+            <h3><span class="emoji">🚨</span>폭염주의보</h3>
+            <p><strong>지역:</strong> 서울, 경기, 인천</p>
+            <p><strong>기간:</strong> 2024년 5월 28일 10:00 ~ 내일 20:00</p>
+            <p><strong>내용:</strong> 최고기온이 33℃ 이상인 폭염이 예상되오니 각별히 주의하시기 바랍니다.</p>
+        </div>
+
+        <div class="alert warning">
+            <h3><span class="emoji">⚠️</span>강풍주의보</h3>
+            <p><strong>지역:</strong> 강원도 영동</p>
+            <p><strong>기간:</strong> 2024년 5월 28일 14:00 ~ 내일 08:00</p>
+            <p><strong>내용:</strong> 순간풍속이 25m/s 이상으로 불어 산불 및 시설물 피해가 예상됩니다.</p>
+        </div>
+
+        <div class="alert info">
+            <h3><span class="emoji">ℹ️</span>기상예보</h3>
+            <p><strong>전국:</strong> 맑음 → 흐림 (오후부터 구름 증가)</p>
+            <p><strong>기온:</strong> 최고 31~34℃, 최저 20~23℃</p>
+            <p><strong>습도:</strong> 50~65%</p>
+            <p><strong>풍속:</strong> 남동풍 5~10m/s</p>
+        </div>
+
+        <div class="time" id="updateTime">
+            마지막 업데이트: 2024-05-28 09:00
+        </div>
+    </div>
+
+    <script>
+        // 현재 시간 업데이트
+        function updateTime() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const date = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            
+            document.getElementById('updateTime').textContent = 
+                `마지막 업데이트: ${year}-${month}-${date} ${hours}:${minutes}`;
+        }
+        
+        updateTime();
+        setInterval(updateTime, 60000); // 1분마다 업데이트
+    </script>
+</body>
+</html>
